@@ -1,182 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PAT Cargo VAD LLC</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #333;
-        }
-        nav {
-            background: #000;
-            color: #fff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 30px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
-        }
-        nav ul li {
-            margin: 0 15px;
-        }
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 16px;
-        }
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            padding: 80px 20px;
-            background: #111;
-            color: #fff;
-            min-height: 100vh;
-            animation: fadeIn 2s ease-in-out;
-        }
-        .hero-text {
-            max-width: 500px;
-            padding: 20px;
-            animation: slideInLeft 1.5s ease;
-        }
-        .hero-text h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-        .hero-text p {
-            font-size: 18px;
-            line-height: 1.6;
-        }
-        .hero-img img {
-            max-width: 400px;
-            width: 100%;
-            border-radius: 10px;
-            animation: slideInRight 1.5s ease;
-        }
-        .section {
-            padding: 60px 20px;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s ease;
-        }
-        .section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .section h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-        .section p {
-            font-size: 18px;
-            line-height: 1.8;
-            color: #555;
-        }
-        .contact {
-            background: #e9e9e9;
-            padding: 60px 20px;
-        }
-        footer {
-            background: #000;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ALMAZONE FRAIS</title>
+  <meta name="description" content="ALMAZONE FRAIS — manufacturing & packaging. Reliable processes, documented quality, on-time delivery."/>
+  <style>
+    :root{
+      --primary:#0E7C66;   /* Emerald */
+      --accent:#0F172A;    /* Charcoal/Navy */
+      --gold:#E9F8F2;      /* Soft mint bg */
+      --white:#ffffff;
+      --muted:#5b6676;
+      --card:#ffffff;
+      --bg:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:#0b0b0b;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideInLeft {
-            from { transform: translateX(-50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        @keyframes slideInRight {
-            from { transform: translateX(50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-    </style>
+    /* Header */
+    header{background:var(--accent); color:#fff; position:sticky; top:0; z-index:10; box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px}
+    .brand{font-weight:900; letter-spacing:.3px}
+    nav a{display:inline-block; padding:10px 14px; border-radius:12px; color:#d7ffe9; font-weight:700}
+    nav a:hover{background:rgba(255,255,255,.10)}
+    .cta-btn{background:var(--primary); color:#fff; padding:10px 14px; border-radius:12px; font-weight:800}
+
+    /* Hero (animated card) */
+    .hero-wrap{background:linear-gradient(180deg,#ffffff,var(--gold)); padding:42px 24px}
+    .hero-card{
+      background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:22px;
+      box-shadow:0 30px 60px rgba(0,0,0,.12); padding:28px;
+      display:grid; grid-template-columns:1.15fr .85fr; gap:22px; overflow:hidden;
+      transform:translateY(24px); opacity:0; animation:cardIn .9s ease-out .15s forwards;
+    }
+    @keyframes cardIn{to{transform:translateY(0);opacity:1}}
+    .hero-badge{display:inline-flex; align-items:center; gap:10px; background:#063a30; color:#b4ffe0; padding:6px 12px; border-radius:999px; font-size:.9rem; font-weight:800}
+    .hero-title{font-size:clamp(26px,4vw,42px); line-height:1.15; margin:14px 0 10px; font-weight:900; color:#0b0b0b}
+    .hero-title .grad{background:linear-gradient(90deg,var(--primary),#22c55e); -webkit-background-clip:text; color:transparent}
+    .hero-sub{font-size:1.02rem; color:#2e3440}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .btn{border:2px solid var(--accent); color:#fff; background:var(--accent); padding:12px 18px; border-radius:14px; font-weight:800}
+    .btn:hover{transform:translateY(-1px); box-shadow:0 8px 16px rgba(0,0,0,.15)}
+    .btn.secondary{background:var(--primary); color:#fff; border-color:var(--primary)}
+    .hero-media{border-radius:18px; overflow:hidden; aspect-ratio:4/3; background:#f4fffb;
+      display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:8px}
+    .hero-media img{object-fit:cover; width:100%; height:100%}
+
+    /* Sections */
+    section{padding:56px 24px}
+    section h2{font-size:clamp(22px,3vw,32px); margin:0 0 14px; font-weight:900}
+    .muted{color:var(--muted)}
+
+    /* Cards */
+    .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+    .card{border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:16px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.06);
+      transform:translateY(14px); opacity:0}
+    .card.reveal{animation:reveal .7s ease-out forwards}
+    @keyframes reveal{to{transform:translateY(0); opacity:1}}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .gallery img{border-radius:14px; aspect-ratio:4/3; object-fit:cover}
+
+    /* Formula */
+    .formula{border-left:6px solid var(--primary); background:#e9fff6; padding:16px 18px; border-radius:12px}
+    .formula ol{margin:0; padding-left:18px}
+    .formula li{margin:8px 0}
+
+    /* Contact */
+    .contact-box{background:var(--primary); color:#fff; border-radius:18px; padding:20px; display:grid; gap:8px; border:1px solid rgba(0,0,0,.12)}
+    .contact-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
+    .contact-actions a{display:inline-block; background:var(--accent); color:#fff; padding:10px 14px; border-radius:12px; font-weight:800}
+
+    footer{background:var(--accent); color:#b4ffe0; padding:18px; text-align:center; font-weight:700}
+
+    @media (max-width:820px){
+      .hero-card{grid-template-columns:1fr; padding:20px}
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">PAT Cargo VAD LLC</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+  <!-- Header -->
+  <header>
+    <div class="topbar container">
+      <div class="brand">ALMAZONE FRAIS</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#formula">Our Formula</a>
+        <a href="#contact" class="cta-btn">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <div class="hero" id="home">
-        <div class="hero-text">
-            <h1>PAT Cargo VAD LLC</h1>
-            <p>Your trusted partner in transportation and warehousing. We provide reliable cargo services and storage solutions to meet your business needs with efficiency and care.</p>
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <span class="hero-badge">Manufacturing & Packaging</span>
+          <h1 class="hero-title">Quality output.<br/><span class="grad">Reliable processes.</span></h1>
+          <p class="hero-sub">Process-driven production with documented QA, clear communication, and on-time delivery for every order.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#services">Explore Services</a>
+            <a class="btn secondary" href="#contact">Get a Quote</a>
+          </div>
+          <p class="muted" style="margin-top:10px;">+33 7 45 39 75 38 • admin@mlesx.shop</p>
         </div>
-        <div class="hero-img">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=934&q=80" alt="Cargo Services">
+        <div class="hero-media">
+          <img src="https://avatars.mds.yandex.net/i?id=a3eb1e9587b1bc21b175740933dd053e49b72633-9908477-images-thumbs&ref=rim&n=33&w=356&h=200" alt="Production line 1">
+          <img src="https://avatars.mds.yandex.net/i?id=592283afd3853facec67346b49d5c79db2fc226b-8762941-images-thumbs&n=13" alt="Factory overview">
+          <img src="https://avatars.mds.yandex.net/i?id=f00c085b24a25d05a8b75a6b4d30878d8b0b9f4e-9167398-images-thumbs&ref=rim&n=33&w=358&h=200" alt="Packaging detail">
+          <img src="https://avatars.mds.yandex.net/i?id=0096c53a6fc5482b6d348222fa51fd7b49621938-4607549-images-thumbs&n=13" alt="Warehouse & logistics">
         </div>
+      </div>
     </div>
+  </div>
 
-    <div class="section" id="about">
-        <h2>About Us</h2>
-        <p>PAT Cargo VAD LLC is a Domestic LLC based in Arizona, offering specialized services in transportation and warehousing. With a focus on reliability and customer satisfaction, we have been serving businesses since 2021.</p>
-        <p><strong>Registered Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
+  <!-- About -->
+  <section id="about" class="container">
+    <h2>About Us</h2>
+    <p class="muted">
+      ALMAZONE FRAIS delivers dependable manufacturing and packaging services. We combine strict quality control with efficient
+      scheduling, ensuring each batch meets spec and ships on time.
+    </p>
+    <div class="cards" style="margin-top:12px">
+      <article class="card reveal" style="animation-delay:.00s"><strong>Capabilities:</strong> Production, assembly, labeling, and packing.</article>
+      <article class="card reveal" style="animation-delay:.08s"><strong>Quality:</strong> Lot tracking, inspections, and documentation.</article>
+      <article class="card reveal" style="animation-delay:.16s"><strong>Compliance:</strong> Safety training and clean workflows.</article>
+      <article class="card reveal" style="animation-delay:.24s"><strong>Logistics:</strong> Palletization and carrier coordination.</article>
     </div>
+  </section>
 
-    <div class="section contact" id="contact">
-        <h2>Contact Us</h2>
-        <p><strong>Email:</strong> <a href="mailto:contact@patcargovadllc.click">contact@patcargovadllc.click</a></p>
-        <p><strong>Agent Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
+  <!-- Services -->
+  <section id="services" class="container">
+    <h2>Services</h2>
+    <div class="cards">
+      <article class="card reveal" style="animation-delay:.00s">
+        <h3>Contract Manufacturing</h3>
+        <p>Flexible production runs with clear specs and yield targets.</p>
+      </article>
+      <article class="card reveal" style="animation-delay:.08s">
+        <h3>Packaging & Labeling</h3>
+        <p>Retail & bulk packing, batch codes, and regulatory labeling.</p>
+      </article>
+      <article class="card reveal" style="animation-delay:.16s">
+        <h3>QA & Traceability</h3>
+        <p>In-process checks, lot/COA files, and photo documentation.</p>
+      </article>
+      <article class="card reveal" style="animation-delay:.24s">
+        <h3>Storage & Dispatch</h3>
+        <p>Safe storage, pallet wrap, and on-time carrier handoff.</p>
+      </article>
     </div>
+  </section>
 
-    <footer>
-        &copy; 2025 PAT Cargo VAD LLC. All rights reserved.
-    </footer>
+  <!-- Gallery -->
+  <section id="gallery" class="container">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://avatars.mds.yandex.net/i?id=a3eb1e9587b1bc21b175740933dd053e49b72633-9908477-images-thumbs&ref=rim&n=33&w=356&h=200" alt="Production line">
+      <img src="https://avatars.mds.yandex.net/i?id=592283afd3853facec67346b49d5c79db2fc226b-8762941-images-thumbs&n=13" alt="Factory">
+      <img src="https://avatars.mds.yandex.net/i?id=f00c085b24a25d05a8b75a6b4d30878d8b0b9f4e-9167398-images-thumbs&ref=rim&n=33&w=358&h=200" alt="Packing">
+      <img src="https://avatars.mds.yandex.net/i?id=60618b6d83299b61bce9a895bc473ec9057b5985-15127702-images-thumbs&n=13" alt="Logistics team">
+    </div>
+  </section>
 
-    <script>
-        // Intersection Observer for fade-in effect
-        const sections = document.querySelectorAll('.section');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
+  <!-- Our Formula (10 Key Points) — Manufacturing -->
+  <section id="formula" class="container">
+    <h2>Our Formula (10 Key Points)</h2>
+    <div class="formula">
+      <ol>
+        <li><strong>Defined Specs:</strong> Inputs, yields, and QC points agreed upfront.</li>
+        <li><strong>Right Materials:</strong> Verified suppliers and batch traceability.</li>
+        <li><strong>Clean Process:</strong> SOPs, sanitation, and safety training.</li>
+        <li><strong>In-Process QC:</strong> Checks at critical control points.</li>
+        <li><strong>Documentation:</strong> Lot files, photos, and COAs on request.</li>
+        <li><strong>Throughput:</strong> Efficient changeovers and minimized downtime.</li>
+        <li><strong>Packaging:</strong> Accurate counts, labels, and seals.</li>
+        <li><strong>Storage:</strong> Safe staging with FIFO/FEFO where needed.</li>
+        <li><strong>Dispatch:</strong> On-time pickup with proper paperwork.</li>
+        <li><strong>Feedback:</strong> Post-run review to improve the next batch.</li>
+      </ol>
+    </div>
+  </section>
 
-        sections.forEach(section => {
-            observer.observe(section);
-        });
-    </script>
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <div class="contact-box">
+      <div><strong>Company:</strong> ALMAZONE FRAIS</div>
+      <div><strong>Domain:</strong> Manufacturing & Packaging</div>
+      <div><strong>Phone:</strong> +33 7 45 39 75 38</div>
+      <div><strong>Email:</strong> admin@mlesx.shop</div>
+      <div class="contact-actions">
+        <a href="mailto:admin@mlesx.shop?subject=Inquiry%20-%20ALMAZONE%20FRAIS" target="_blank" rel="noopener">Email Us</a>
+        <a href="tel:+33745397538">Call Now</a>
+        <a href="https://wa.me/33745397538" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
 
+  <footer>
+    © 2025 ALMAZONE FRAIS — All rights reserved
+  </footer>
+
+  <script>
+    // Reveal-on-scroll for cards
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('reveal'); observer.unobserve(e.target); }
+      })
+    }, {threshold:.15});
+    document.querySelectorAll('.card').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
